@@ -1,15 +1,15 @@
 <div align="center">
 
-# ⚡ TorkeToolkit Suite `v3.3.0`
+# ⚡ TorkeToolkit Suite `v3.4.0`
 
-**The Ultimate Windows 10 & 11 Performance, Driver Center, Battery Guard & IT Technician Suite**
+**The Ultimate Windows 10 & 11 Performance, Disk Manager, Driver Center, Battery Guard & IT Technician Suite**
 
-[![Latest Release](https://img.shields.io/badge/Release-v3.3.0-3b82f6?style=for-the-badge&logo=github)](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest)
+[![Latest Release](https://img.shields.io/badge/Release-v3.4.0-3b82f6?style=for-the-badge&logo=github)](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-0078d4?style=for-the-badge&logo=windows)](https://torketoolkit.com/)
 [![Runtime](https://img.shields.io/badge/.NET%2010-Native%20Self--Contained-8b5cf6?style=for-the-badge&logo=dotnet)](https://torketoolkit.com/)
 [![Privacy](https://img.shields.io/badge/Telemetry-Zero%20(100%25%20Offline)-10b981?style=for-the-badge)](https://github.com/OptiRoder/TorkeToolkit-Suite)
 
-🌐 **[Official Website](https://torketoolkit.com/)** • 📥 **[Download Latest Release (v3.3.0)](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest)** • 📖 **[Español (README_es.md)](./README_es.md)** • 📋 **[Changelog](./CHANGELOG.md)**
+🌐 **[Official Website](https://torketoolkit.com/)** • 📥 **[Download Latest Release (v3.4.0)](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest)** • 📖 **[Español (README_es.md)](./README_es.md)** • 📋 **[Changelog](./CHANGELOG.md)**
 
 ---
 
@@ -23,12 +23,12 @@
 
 ---
 
-## 📥 Official Downloads (`v3.3.0`)
+## 📥 Official Downloads (`v3.4.0`)
 
 | Edition | Format | Size | Best For | Direct Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **Official Installer (Recommended)** | Guided `.EXE` Setup | ~60 MB | Personal PCs & Gaming Rigs (Desktop/Start Menu shortcuts + clean Control Panel uninstaller) | [**Download Setup v3.3.0**](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest/download/TorkeToolkit-Setup-v3.3.0.exe) |
-| **Portable Technician Edition** | Standalone `.EXE` | ~65 MB | USB Flash Drives, IT Technicians & On-Site Support (Zero installation, zero leftover traces) | [**Download Portable v3.3.0**](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest/download/TorkeToolkit-Portable-v3.3.0.exe) |
+| **Official Installer (Recommended)** | Guided `.EXE` Setup | ~47 MB | Personal PCs & Gaming Rigs (Desktop/Start Menu shortcuts + clean Control Panel uninstaller) | [**Download Setup v3.4.0**](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest/download/TorkeToolkit-Setup-v3.4.0.exe) |
+| **Portable Technician Edition** | Standalone `.EXE` | ~148 MB | USB Flash Drives, IT Technicians & On-Site Support (Zero installation, zero leftover traces) | [**Download Portable v3.4.0**](https://github.com/OptiRoder/TorkeToolkit-Suite/releases/latest/download/TorkeToolkit-Portable-v3.4.0.exe) |
 
 ### ⚡ Instant PowerShell Launch (Administrator)
 
@@ -90,10 +90,12 @@ Performs an automated 12-point health audit in seconds and queues 1-click repair
 11. Windows Firewall status across Domain, Private, and Public profiles
 12. Microsoft Visual C++ Redistributable (`x64`) runtime integrity
 
-### 7. 🛠️ IT Technician Workshop Suite (Tier 3)
-- **Portable USB Technician Mode:** Activate once on your technician USB drive and service **unlimited client PCs** without leaving license files or residues on customer machines.
-- **Certified Vector PDF Reports:** Export professional Before/After diagnostic and maintenance reports in PDF with your repair shop's branding.
-- **Windows Rescue & Security Tools:** Print Spooler, Windows Update & WSReset repairs, AES-256 File Encryptor, Document Converter, and Live USB Rescue builders.
+### 7. 🛠️ IT Technician Workshop Suite, Disk Manager & PC-to-PC Migration (Tier 3)
+- **Native Disk & Partition Manager:** Built-in visual disk/partition tool (`NTFS`/`exFAT`/`FAT32` format, shrink/extend, create/delete, drive letters, `GPT`/`MBR`, wipe USB/secondary disks, `CHKDSK`, and `MBR → GPT` conversion) with OS drive protection.
+- **Deep Windows Space Reducer (MiniOS-Level):** Shrinks Windows footprint without reinstalling via `WinSxS ResetBase`, `CompactOS LZX`, Reserved Storage, Hibernation off, superseded OEM `DriverStore` cleanup, and system caches.
+- **PC-to-PC Migration & Backup (AES-256-GCM):** Backs up 20 modular categories (files, Wi-Fi, 13+ browser bookmarks with Netscape HTML export & live restore, game saves, OBS scenes, Dev configs, licenses, full installed apps HTML report).
+- **43-App Debloater + Store Reinstall & Customizable Client Post-Install:** Debloats Windows 10/11 bloatware (including Copilot, Camera, Clock, Widgets, New Outlook), supports full Microsoft Store uninstall/reinstall, and lets technicians customize the 1-Click Client Post-Install combo via JSON (`client-postinstall.json` on Tier 3 USB).
+- **Portable USB Technician Mode & Certified PDF Reports:** Activate once on your technician USB drive, service **unlimited client PCs**, and export white-label Before/After PDF reports.
 
 ---
 

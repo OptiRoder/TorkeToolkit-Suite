@@ -1,24 +1,69 @@
 # TorkeToolkit — Update History (Changelog)
 
+## v3.4.0 (Disk & Partition Manager, Deep Windows Space Reducer, Customizable Client Post-Install, 43-App Debloater & Stability Overhaul)
+
+### Major New Features
+- **Native Disk & Partition Manager (`DiskPartitionManagerWindow` / `DiskPartitionManagerService`):**
+  - Built-in MiniTool-style visual disk & partition manager with strict protection against modifying the active Windows OS/boot partition: format (`NTFS` / `exFAT` / `FAT32`, quick/full), rename volume labels, shrink/extend volumes, create/delete partitions, assign/remove drive letters, initialize `GPT`/`MBR`, wipe secondary/USB disks, run `CHKDSK`, and validate/convert `MBR → GPT` (`mbr2gpt`).
+- **Deep Windows Space Reducer (`DeepWindowsSpaceReducerService` — MiniOS-Level Without Reinstalling):**
+  - One-click deep footprint reduction combining Hibernation off, Reserved Storage off, **`DISM /StartComponentCleanup /ResetBase`** (WinSxS), **CompactOS LZX**, superseded OEM `DriverStore` cleanup, heavy system caches (`SoftwareDistribution\Download`, Delivery Optimization, CBS/DISM/WER logs, `$Windows.~BT/~WS`), and NTFS USN Journal purge with real GB-freed reporting.
+  - Smart state detection and clear HRESULT explanations for `DISM` (`0x800F0975` / `0x80070032` / `3010`) and `compact.exe`.
+- **Customizable Client Post-Installer (`ClientPostInstallStore` / `ClientPostInstallEditorWindow`):**
+  - Customize the 1-Click Client Post-Install combo with catalog apps, *My Custom Apps*, and OnlyOffice Desktop; supports **JSON import/export** and **Tier 3 USB Portable (`client-postinstall.json`)** auto-sync.
+- **43-App Windows 10/11 Debloater + Non-Modal Bloatware Remover & Full Store Reinstall:**
+  - Expanded `BloatwareRemover` catalog to **43 apps** (Copilot, Camera, Clock & Alarms, Calculator, Photos, Paint/Paint 3D, Sticky Notes, Sound Recorder, New Outlook, Mail & Calendar, OneNote, Teams, Skype, Dev Home, Widgets, Bing Search/Finance/Sports, Xbox, etc.) with live installed detection and 45s per-package timeout.
+  - Added **Uninstall Microsoft Store** and **Full Robust Reinstall Microsoft Store** (clears blocking policies, restores 10 Store services, re-registers AppX manifests, runs `wsreset -i`).
+- **Enhanced Driver Center (`DriverCenterService` / `DriverCenterWindow`):**
+  - Improved GPU/video controller detection via `Win32_PnPEntity` fallback (catches uninstalled *3D Video Controller* / *VGA Compatible* devices with `NVIDIA` / `AMD Radeon` / `Intel Graphics` vendor identification).
+  - Added official manufacturer drivers advisory banner, **Search PC Drivers** button, and per-device **Search Web Drivers** browser query builder.
+
+### Reliability, UX & Bug Fixes
+- **Sequential Action Queue & Anti-Freeze UX:** main optimizations queue sequentially via `SemaphoreSlim` (never cancelling active tasks); `PcMigrationWindow` and `BloatwareRemoverWindow` run non-modal with throttled UI updates.
+- **PC Migration Live Speed & Browser Bookmarks:** 1 MB streaming buffer, sliding-window `MB/s` speed, live byte percentage, expanded browser support (Chrome, Edge, Brave, Vivaldi, Opera/GX, Chromium, Thorium, Arc, Firefox, LibreWolf, Waterfox, Floorp, Zen), open-file sharing, Netscape HTML export, and direct Chromium profile restore.
+- **Taskbar Pinning & Clean Reboot:** added `TaskbarPinHelper` (`AppUserModelID` + `[PreserveSig]` COM `IPropertyStore`) so TorkeToolkit can be pinned to the Windows taskbar without `0xc0000005` crashes, and guarded shutdown/reboot against `0xe0434352`.
+- **Action Center, Gaming/Battery Mutual Exclusion & Header:** preserved `WpnService`/`WpnUserService` and Store services in `OptimizeExtreme`/MiniOS; enforced mutual exclusion between Gaming modes and Extreme Battery Saver; fixed header search bar overlap when update badge appears.
+- **Installer, ESO & Silent Tooling:** fixed VLC direct URL (`download.videolan.org`), Brave standalone installer, `OpenEsoAsync` (`eso.exe` portable auto-download from Sordum), and replaced external PowerShell/CMD popups (Winget, Chocolatey, Tracert, Scheduled Tasks, NetStat) with silent integrated execution.
+- **AV False-Positive Hygiene:** removed `-EncodedCommand` Base64 PowerShell invocations, redundant `WindowStyle.Hidden`, and double single-file compression.
+
+## v3.3.2 (PC-to-PC Migration with AES-256, Multi-CAB DCH Driver Center + Native PnP, Custom My Apps & Bug Fixes)
+
+### Major New Features
+- **PC-to-PC Migration & Backup (`PcMigrationWindow` / `PcMigrationService`):**
+  - Full bilingual wizard to **Export This PC (Source)** and **Restore Backup (Destination)** to an external drive, USB, or backup partition (`D:`), with **4 one-click presets** (*Standard User*, *Gamer / Streamer*, *Office / Business*, *Technician / Dev*), real-time free space validation, and an automatic warning if targeting `C:` before formatting.
+  - Backs up **20 modular categories**: user folders + extra custom folders, **saved Wi-Fi profiles** (`netsh wlan`), **browser bookmarks** (Chrome, Edge, Brave, Vivaldi, Opera, Firefox), wallpaper/theme/Explorer preferences, user fonts, Sticky Notes, **Game Saves**, **OBS Studio scenes & profiles**, Office templates & Outlook signatures, Dev configs (VS Code + extensions, Git, Terminal, `hosts`), VPNs/mapped drives/printers, Windows/OEM license keys, and drivers (optional, same-PC only).
+  - **Full Installed Programs Inventory + Download Sources:** scans all 3 Windows Uninstall registry hives + `winget export`, matches `WingetId`s, extracts official installer URLs, and builds smart download search links in an **interactive HTML report** (`View Apps List`) alongside 1-click Winget reinstall.
+  - **Optional AES-256-GCM password encryption** for sensitive modules and safe **merge without overwriting** by default on restore.
+- **Pro-Grade Driver Center (`DriverCenterService` — No Windows Update Required):**
+  - **Full multi-CAB DCH support:** downloads and extracts **all** `.cab` files returned by Microsoft Update Catalog into isolated subfolders (Base + Extension + SoftwareComponent).
+  - **Strict `.inf` validation & install ordering:** classifies and installs Base INF → Extension INF → SoftwareComponent INF in order, verifying that the `.inf` explicitly declares the device's real Hardware ID / `SUBSYS` / `CompatibleIDs`.
+  - **Native `newdev.dll` PnP fallback (`UpdateDriverForPlugAndPlayDevicesW`):** when `pnputil` stages a driver into the Driver Store but returns exit code `259` (common on *Microsoft Basic Display Adapter* or *Error 28* devices), forces targeted native PnP binding using the validated Base `.inf`.
+  - Surfaces missing-driver (`Win32_PnPEntity` `ConfigManagerErrorCode <> 0`) and generic Microsoft fallback devices, adds **1-Click Auto-Install All** in safe hardware order (Chipset → Storage → GPU → Network → Audio), and runs concurrent direct catalog lookups without Windows Update.
+- **My Custom Apps (`CustomAppStore` / `CustomAppEditorWindow`):**
+  - Dedicated Software Installer tab with its own unique vector icon, 3-column collapsible categories, JSON import/export (merge or replace), live URL reachability test, PowerShell script support with explicit confirmation, and dynamic ES ↔ EN category translation.
+
+### Bug Fixes & Improvements
+- **Fixed Microsoft Update Catalog HTML version parser:** column 5 returns `"n/a"` for ~90% of Intel/AMD/Realtek drivers; parser now extracts real dotted versions from the title (`C1`), reliably finding GPU, audio, and network drivers on freshly formatted laptops.
+- **Fixed *Install Selected* staying disabled after clicking *Select All (Updates)*:** now properly enables and installs all queued updates in Driver Center.
+- **Fixed Intel GPUs being mislabeled as AMD in Hardware Info:** `"Intel CorporATIon"` matched `.Contains("ATI")` in `HardwareTelemetryEngine.DetectGpuVendor`; now checks PCI Vendor IDs (`VEN_8086`/`VEN_10DE`/`VEN_1002`) first and uses `\b(AMD|ATI)\b`.
+- **Fixed download MB display bug (`60 MB` showing as `601 MB`):** fixed all 13 `:0.1` / `:0.2` custom numeric format specifiers (which printed literal `1`/`2`) across the Updater, Installer, Driver Center, and Uninstaller.
+- **Fixed *Ultimate Performance* power plan on OEM / Modern Standby laptops:** 4-tier fallback (*Ultimate* → *High Performance* → cloned optimized *Balanced* → direct active scheme tuning).
+- **Fixed editable Category ComboBox preview in *My Apps*** and **updated EULA** across all bundled resources so first-time users see the current license terms.
+
+## v3.3.1 (Game Booster Thread-Safety Fix & Restored Hover Micro-Animations)
+- **Fixed cross-thread `InvalidOperationException` in *Restore Normal Game Priority*:** clicking **Restore Normal Game Priority** previously read `TxtGameExePath.Text` inside `RunSyncActionAsync` (on a background thread), causing *"The calling thread cannot access this object because a different thread owns it."* The custom `.exe` name is now captured on the UI thread before running `RestoreNormalGamePriorities` in the background (full codebase audited with no other occurrences).
+- **Restored smooth Hover Micro-Animations across all buttons & cards:** restored `ScaleTransform` + `CubicEase EaseOut` hover/unhover transitions on `BtnMain`, `BtnAccent`, `BtnDanger`, `BtnSuccess`, `BtnGhost`, `BtnCompact`, `ProfileCardBtn` (card + icon), and `ActionTileBtn` (tile + icon badge + chevron).
+
 ## v3.3.0 (Torke HUD, Extreme Battery Saver, Sustained CPU Boost, Win11 RAM Reducer & Dark Tray)
-
-### Gaming Pro, Torke HUD & Sustained CPU Boost
-- **Torke HUD — Real-Time ETW In-Game Telemetry Overlay (`TelemetryOverlayWindow` / `EtwFpsMonitorService`):** ultra-lightweight (`<0.3%` CPU) floating overlay displaying **real FPS, Frametime, and 1% Low via Windows ETW** (`Ctrl+Shift+O`), zero DLL injection (0% anti-cheat risk), auto-show on game launch, and compact horizontal or vertical modes.
-- **Safe Sustained CPU Boost (`SetSustainedCpuBoost`):** without modifying voltages or BCLK, sets **0% AC EPP (`PERFEPP`)** for instant Intel Speed Shift / AMD CPPC clock ramp, enables **Aggressive AC Turbo Boost**, keeps **100% AC cores unparked**, and disables **Windows Power Throttling**. Applied automatically in `OptimizeGaming()` and toggleable in **Gaming Pro**.
-- **Stronger Smart RAM Clean & Game Booster:** upgraded `SmartGamingPreset` (`SystemFileCache` + `ModifiedPageList` + `10 MB` background trim threshold) and added **Aggressive Boost Mode** with deep entry purge when a game launches plus stutter-free ongoing maintenance.
-- **Modular & Reversible Windows 11 RAM Reducer:** 7 independent switches in **Gaming Pro** to disable/revert Copilot/Recall/Widgets/Bing WebView2, UWP background apps, Edge/Chrome Startup Boost, `SysMain`, `WSearch`, Telemetry (`DiagTrack`), and Mica/Acrylic Transparency.
-- **+26 Recent & Viral Games Added to Auto-Detection:** covers Extraction, Action RPG, Simulation, and Viral Co-op hits (*Monster Hunter Wilds*, *Split Fiction*, *R.E.P.O.*, *Schedule I*, *Clair Obscur: Expedition 33*, *Kingdom Come: Deliverance II*, *Deadlock*, *Marvel Rivals*, *Delta Force*, *FragPunk*, *Path of Exile 2*, *inZOI*, and more).
-
-### Battery Saver, Hardware Telemetry, Tray Menu & Splash Polish
-- **Extreme Battery Saver Mode (`ExtremeBatterySaverService`) + Battery Report Viewer (`BatteryReportWindow`):** 1-click reversible battery profile (CPU Turbo OFF + 70% cap + high-efficiency EPP, display brightness/60Hz/DWM transparency, PCIe ASPM, USB/Wi-Fi power saving, and background throttling) with **automatic snapshot** and optional restore when plugging in the AC charger.
-- **Accurate `CPU+iGPU` Laptop Power Telemetry:** detects integrated GPUs (Intel UHD/HD/Iris and AMD Radeon Graphics/Vega/610M–890M) to skip false discrete GPU estimates and clearly label `CPU+iGPU` power draw.
-- **Styled Dark System Tray Menu (`TrayPopupMenuWindow`):** custom dark popup menu replacing the legacy white Win32 menu, with live RAM usage header, 1-click **Auto Game Booster**, **Sustained CPU Boost**, **Flush DNS Cache**, RAM cleaners, and **Eco Mode**.
-- **Rounded & Detailed Splash Screen:** clean `VisualBrush` rounded clipping for the top accent bar and ambient glow, `[1/4]`–`[4/4]` step badge, and live subsystem initialization chips.
+- **Torke HUD — Real-Time ETW In-Game Telemetry Overlay (`TelemetryOverlayWindow` / `EtwFpsMonitorService`):** ultra-lightweight (`<0.3%` CPU) floating overlay displaying **real FPS, Frametime, and 1% Low via Windows ETW** (`Ctrl+Shift+O`), zero DLL injection (0% anti-cheat risk), auto-show on game launch, and compact horizontal/vertical layouts.
+- **Extreme Battery Saver Mode (1-Click Reversible, `ExtremeBatterySaverService`) + Battery Report Viewer (`BatteryReportWindow`):** disables Turbo Boost on battery, caps CPU to 70% + high-efficiency EPP, drops display to 30%/60Hz & disables DWM transparency, enforces PCIe ASPM + USB/Wi-Fi saving, throttles background services, and saves an **automatic snapshot** to restore everything cleanly (manually or on AC charger plug-in), paired with an interactive battery health/cycle report viewer.
+- **Safe Sustained CPU Boost (`PowerPlanService.SetSustainedCpuBoost`):** without touching voltages or BCLK, sets **0% AC EPP**, enables **Aggressive AC Turbo**, keeps **100% AC cores unparked**, and disables **Windows Power Throttling** in `OptimizeGaming()` and *Gaming Pro*.
+- **Stronger Smart RAM Clean + Win11 RAM Reducer + 26 New Games:** upgraded `SmartGamingPreset` (`SystemFileCache` + `ModifiedPageList` + `10 MB` trim), **Aggressive Boost Mode**, **7-module reversible Win11 RAM Reducer**, and **+26 recent competitive/co-op titles** (*Monster Hunter Wilds*, *Split Fiction*, *R.E.P.O.*, *Schedule I*, *Deadlock*, *Marvel Rivals*, *Path of Exile 2*, etc.).
+- **Accurate `CPU+iGPU` Telemetry, Dark Tray Menu & Rounded Splash:** detects Intel/AMD integrated GPUs for accurate `CPU+iGPU` power readout, adds a dark styled tray popup (`TrayPopupMenuWindow`) with live RAM usage, **Auto Game Booster**, **Sustained CPU Boost**, **Flush DNS**, and **Eco Mode**, plus a cleanly rounded `SplashWindow` with subsystem chips.
 
 ## v3.2.1 (Collapsible Vector Sidebars, Real Program Icons & Fluid Micro-Animations)
-- **Collapsible Vector-Icon Navigation Sidebars (MainWindow & Software Installer):** compact `64px` icon-only default view with crisp `24×24` vector icons, smooth `CubicEase` expansion (`64px` ↔ `218px`/`228px`), instant tooltips, and icon hover scale animations.
-- **178 Real Official Program Icons:** embedded `32×32` full-color official icons for all catalog apps, decoded in-memory (`0 ms` lag, `100% offline`).
-- **Global Fluid Hover Micro-Animations & Payhip API v2:** smooth hover scaling on buttons, dark secondary window frames, masked license key input with reveal toggle, and direct Bug Report button (`optiroder@gmail.com`).
+- **Collapsible Vector-Icon Navigation Sidebars (MainWindow & Software Installer):** compact `64px` icon-only default view with crisp `24×24` vector icons (zero emojis), smooth `CubicEase` expansion (`64px` ↔ `218px`/`228px`), instant right-side localized hover tooltips, and smooth icon hover scale animations (`1.22x`).
+- **178 Real Official Program Icons in Software Installer (`InstallerWindow`):** embedded `32×32` full-color official icons for all 178 catalog apps, decoded in-memory via `BitmapImage.Freeze()` (`0 ms` lag, `100% offline`).
+- **Global Fluid Hover Micro-Animations & Polish:** smooth hover/unhover scale transitions on all buttons, custom dark secondary window frames, masked license key input with eye reveal toggle, Payhip API v2 license verification (`1 / 3 / 5` usage caps), and direct **Report a Bug** button (`optiroder@gmail.com`).
 
 ## v3.2.0 (Consolidated Release)
 

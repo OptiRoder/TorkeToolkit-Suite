@@ -1,11 +1,11 @@
 ================================================================================
 END USER LICENSE AGREEMENT (EULA) AND TERMS OF SERVICE
-OPTITOOLKIT PRO — WINDOWS OPTIMIZATION AND MANAGEMENT SOFTWARE
-Commercial Lifetime One-Time Purchase Version
+TORKETOOLKIT — WINDOWS PERFORMANCE, DRIVER CENTER & TECHNICIAN SUITE
+Commercial One-Time Payment (Lifetime License) | Updated: November 2026
 ================================================================================
 
 PLEASE READ THIS AGREEMENT CAREFULLY BEFORE INSTALLING, ACTIVATING, OR USING
-THE OPTITOOLKIT PRO SOFTWARE.
+THE TORKETOOLKIT SOFTWARE.
 
 BY INSTALLING, COPYING, ACTIVATING, OR USING THIS SOFTWARE, YOU (HEREINAFTER
 THE "USER" OR "LICENSEE") AGREE TO BE LEGALLY BOUND BY THE TERMS AND CONDITIONS
@@ -15,113 +15,123 @@ NOT INSTALL, ACTIVATE, OR USE THE SOFTWARE.
 --------------------------------------------------------------------------------
 1. LICENSE GRANT AND TIERS
 --------------------------------------------------------------------------------
-OptiToolkit Pro is marketed under a ONE-TIME PAYMENT model (Lifetime License for
-the acquired release branch), with no mandatory monthly subscriptions. Software
-use is governed according to the acquired Tier:
+TorkeToolkit is distributed under a ONE-TIME PAYMENT model (Lifetime License
+for the acquired release branch), with no mandatory monthly subscriptions.
+Usage rights depend on the acquired Tier:
 
 a) TIER 1 — PERSONAL / GAMER ($4.99 USD):
-   Grants a personal, non-exclusive, and non-transferable license for use on
-   one (1) single physical personal computer, bound via hardware fingerprint (HWID).
+   Grants a personal, non-exclusive, non-transferable license for use on one
+   (1) personal physical computer, bound to its hardware fingerprint (HWID).
+   Includes Minimal & Safe optimization, RAM Optimizer, Hardware & Battery
+   Monitor (Torke Battery Guard), Junk Cleaner, Official Driver Center, and
+   Software Installer (including Custom Apps).
 
 b) TIER 2 — POWER USER ($9.99 USD):
    Grants a personal or household license for use on up to three (3) computers
-   belonging to the same licensee or household.
+   belonging to the same licensee or household. Includes everything in Tier 1
+   plus Recommended, Gaming FPS, Sustained CPU Boost, Torke HUD (ETW Overlay),
+   Extreme Battery Saver, Extreme optimization, Windows Defender/Update
+   controls, BCD boot tuning, and advanced network diagnostics.
 
 c) TIER 3 — TECHNICIAN / WORKSHOP ($19.99 USD):
-   Grants a commercial and professional license for support technicians,
-   maintenance, and repair workshops. Includes express authorization for
-   execution in Portable Mode (USB Flash Drive) on an unlimited number of client
-   computers for post-installation, formatting, and maintenance tasks.
+   Grants a commercial and professional license for IT support technicians and
+   repair workshops. Expressly authorizes Portable Mode execution (USB Flash
+   Drive without HWID lock) on an unlimited number of client computers for
+   maintenance, unattended service repair, PostInstall combos, AES-256 File
+   Encryptor, MiniOS X, Mklink, and workshop reports.
 
 --------------------------------------------------------------------------------
-2. NATURE OF OPTIMIZATIONS AND LIABILITY WARNING
+2. NATURE OF THE SOFTWARE AND USER RESPONSIBILITY
 --------------------------------------------------------------------------------
-OptiToolkit Pro interacts with and modifies advanced operating system parameters
-in Microsoft Windows, including but not limited to:
-- Windows Registry keys and values (HKLM / HKCU).
-- State and startup configuration of System Services (Service Control Manager).
-- Boot Configuration Data (BCD) and power management settings.
-- Network adapters, TCP/IP protocols, Winsock, and DNS configurations.
-- Scheduled tasks and Windows telemetry.
+TorkeToolkit interacts with and modifies advanced Microsoft Windows parameters,
+including but not limited to:
+- Windows Registry keys/values (HKLM / HKCU) and power policies (powercfg).
+- System Services (Service Control Manager) and scheduled tasks.
+- Boot Configuration Data (BCD), TCP/IP network stack, Winsock, and DNS.
+- WHQL driver package installation via pnputil / Windows Update and OEM battery
+  charge-limit interfaces (ASUS, Dell, HP, Lenovo).
+- Hardware telemetry sensors and Windows ETW FPS/Frametime monitoring (zero DLL
+  injection into games).
 
 WARNING:
-Certain advanced optimizations ("Gaming" or "Extreme") may not be compatible
-with all hardware environments or specialized enterprise software.
-THE USER ACKNOWLEDGES AND ACCEPTS THAT IT IS THEIR SOLE RESPONSIBILITY TO CREATE
-A SYSTEM RESTORE POINT AND/OR REGISTRY BACKUP (tools provided within OptiToolkit Pro)
-PRIOR TO APPLYING ANY OPTIMIZATION OR MODIFICATION.
+Certain advanced optimizations ("Gaming", "Extreme", or "MiniOS X") may not be
+compatible with every hardware configuration or enterprise environment.
+THE USER ACKNOWLEDGES AND ACCEPTS SOLE RESPONSIBILITY FOR CREATING A SYSTEM
+RESTORE POINT AND/OR REGISTRY BACKUP (tools built into TorkeToolkit) BEFORE
+APPLYING ADVANCED CHANGES.
 
 --------------------------------------------------------------------------------
 3. DISCLAIMER OF WARRANTIES ("AS IS")
 --------------------------------------------------------------------------------
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OPTITOOLKIT PRO IS PROVIDED
-"AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS,
-IMPLIED, OR STATUTORY, INCLUDING, WITHOUT LIMITATION, WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, TORKETOOLKIT IS PROVIDED
+"AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS, IMPLIED,
+OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, OR NON-INFRINGEMENT.
 
-THE DEVELOPER DOES NOT WARRANT THAT THE FUNCTIONS CONTAINED IN THE SOFTWARE
-WILL FULLY MEET YOUR SPECIFIC REQUIREMENTS, THAT OPERATION OF THE SOFTWARE
-WILL BE UNINTERRUPTED OR ERROR-FREE, OR THAT PRE-EXISTING DEFECTS IN YOUR
-WINDOWS INSTALLATION WILL BE AUTOMATICALLY CORRECTED.
+THE DEVELOPER DOES NOT WARRANT THAT OPERATION OF THE SOFTWARE WILL BE
+UNINTERRUPTED OR ERROR-FREE, OR THAT PRE-EXISTING HARDWARE OR WINDOWS DEFECTS
+WILL BE AUTOMATICALLY RESOLVED.
 
 --------------------------------------------------------------------------------
 4. LIMITATION OF LIABILITY
 --------------------------------------------------------------------------------
-IN NO EVENT SHALL THE DEVELOPER, AUTHORS, OR DISTRIBUTORS OF OPTITOOLKIT PRO BE
+IN NO EVENT SHALL THE DEVELOPER, AUTHORS, OR DISTRIBUTORS OF TORKETOOLKIT BE
 LIABLE TO THE USER OR ANY THIRD PARTY FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES (INCLUDING, WITHOUT LIMITATION,
-LOSS OF DATA, FILES, ECONOMIC PROFITS, BUSINESS INTERRUPTION, OR HARDWARE
-FAILURES) ARISING OUT OF THE USE OR INABILITY TO USE THE SOFTWARE, EVEN IF
-ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+SPECIAL, OR CONSEQUENTIAL DAMAGES (INCLUDING LOSS OF DATA, FILES, PROFITS,
+BUSINESS INTERRUPTION, OR HARDWARE FAILURES) ARISING OUT OF THE USE OR
+INABILITY TO USE THE SOFTWARE.
 
 --------------------------------------------------------------------------------
-5. RELATIONSHIP WITH THIRD PARTIES AND PACKAGE MANAGERS
+5. THIRD-PARTY SOFTWARE, DRIVERS & USER-ADDED LINKS ("MY APPS")
 --------------------------------------------------------------------------------
-OptiToolkit Pro operates as an orchestrator and integration interface.
-The software does not sell, resell, or claim ownership over third-party utilities,
-tools, or software downloadable or accessible through its interface (such as
-Winget, Chocolatey, Hellzerg Optimizer, Chris Titus WinUtil, LibreOffice, Mozilla
-Firefox, Google Chrome, among others).
+TorkeToolkit acts as an orchestration interface. It does not sell or claim
+intellectual property over third-party software, drivers, or utilities
+accessible through its official catalog (Microsoft Winget, Chocolatey,
+Microsoft Update Catalog, NVIDIA, Intel, AMD, Dell, HP, Lenovo, ASUS,
+LibreOffice, etc.). All official downloads come directly from their respective
+vendors under their own licenses.
 
-All downloads are performed directly from official repositories and servers of
-their respective creators and publishers, under the terms of their own open-source
-licenses or end-user agreements.
-
---------------------------------------------------------------------------------
-6. PRIVACY AND DATA COLLECTION
---------------------------------------------------------------------------------
-OptiToolkit Pro fully respects your privacy:
-- It does NOT collect, store, or transmit personal data, documents, passwords,
-  or browsing information of the user.
-- The Hardware Identifier (HWID) is computed locally and one-way (SHA-256)
-  from motherboard and processor information solely to verify the validity of
-  the license key on your machine.
+USER-ADDED LINKS & SCRIPTS ("MY APPS"):
+The "My Apps" feature allows the User to add custom direct URLs, imported JSON
+lists, or third-party PowerShell scripts solely at the User's own discretion
+and risk. The developer of TorkeToolkit does not control, audit, or assume
+liability for the content, legality, security, or effects of any external URL,
+file, or script manually added or executed by the User.
 
 --------------------------------------------------------------------------------
-7. USAGE RESTRICTIONS AND COPYRIGHT
+6. PRIVACY AND LICENSE VERIFICATION
+--------------------------------------------------------------------------------
+TorkeToolkit fully respects your privacy:
+- It does NOT collect, store, or sell personal documents, passwords, browsing
+  history, or personal usage telemetry.
+- The Hardware Identifier (HWID) is computed locally via one-way SHA-256 hash
+  solely to verify license validity on your machine (and, for Payhip purchases,
+  to validate the key against Payhip's official license API).
+- Torke HUD reads FPS/Frametime via native Windows ETW sessions without
+  injecting DLLs or modifying game files.
+
+--------------------------------------------------------------------------------
+7. USAGE RESTRICTIONS AND INTELLECTUAL PROPERTY
 --------------------------------------------------------------------------------
 The following are expressly prohibited:
-a) Modifying, decompiling, reverse engineering, disassembling, or attempting
-   to circumvent or bypass the cryptographic licensing verification system.
-b) Redistributing, publishing, or sharing privately generated activation keys
-   on public forums or social networks.
-c) Reselling Tier 1 or Tier 2 licenses to third parties as commercial workshop
-   licenses without prior authorization.
+a) Decompiling, reverse engineering, or modifying the binary to bypass the
+   cryptographic license verification system.
+b) Sharing, leaking, or redistributing activation keys on public forums,
+   groups, or social networks.
+c) Reselling Tier 1 or Tier 2 licenses as commercial workshop licenses.
 
 --------------------------------------------------------------------------------
-8. TERMINATION AND REFUND POLICY
+8. REFUNDS, TERMINATION & OFFICIAL CONTACT
 --------------------------------------------------------------------------------
-As a digital product with immediate delivery of license code and instantaneous
-access to features, refunds are governed by the rules of the official sales
-platform (LemonSqueezy, Gumroad, Payhip, or authorized payment gateway) and are
-reserved for verified cases of irremediable technical failure directly
-attributable to software defects.
+Because TorkeToolkit is a digital product with immediate key delivery, refunds
+are governed by the official payment platform's policies (Payhip or authorized
+gateway) and apply to verified technical defects attributable to the software.
+Severe violation of this agreement results in license revocation without refund.
 
-Severe violation of the restrictions stipulated in this agreement will result
-in immediate revocation and blacklisting of the activation key without right
-to refund.
+Official Website: https://torketoolkit.com
+Support & Reports: optiroder@gmail.com
 
 ================================================================================
-By clicking "Accept" or using the software, you declare that you have read,
-understood, and accepted this License Agreement in its entirety.
+By clicking "Accept" or using TorkeToolkit, you declare that you have read,
+understood, and accepted this End User License Agreement (EULA) in full.
 ================================================================================
