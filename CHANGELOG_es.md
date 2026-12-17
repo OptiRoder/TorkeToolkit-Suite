@@ -1,5 +1,25 @@
 # TorkeToolkit — Historial de Actualizaciones (Changelog)
 
+## v3.5.0 (Privacy Eraser Pro, Actualización Automática Estilo Steam, Piloto Semanal Personalizable y Auto-Latest)
+
+### Novedades Principales
+- **Limpiador de Privacidad y Windows (`PrivacyEraserWindow` / `PrivacyEraserService` — Estilo Privacy Eraser Pro):**
+  - **28 módulos granulares** organizados en 4 categorías: **Windows** (Papelera, Temp, Documentos Recientes/Jump Lists, Historial Ejecutar/Búsqueda/MRU, Portapapeles, DNS, Miniaturas/Iconos, Timeline/Volcados, Shaders DirectX/NVIDIA/AMD/Intel, Caché Windows Update, RDP y Event Logs), **Navegadores** (multi-perfil automático en Chrome, Edge, Brave, Opera/GX, Vivaldi, Chromium, Firefox, LibreWolf, Waterfox, Floorp y Zen), **Aplicaciones** (Discord, Teams, Slack, Telegram, Steam, Epic, Spotify, VLC, Office MRU, WinRAR, 7-Zip, Adobe, VS Code/npm/pip) y **Limpiador de Registro Seguro** (`MuiCache`, `App Paths`, `Uninstall` huérfanos y `SharedDLLs`).
+  - **Destructor Seguro de Archivos y Carpetas (*File Shredder*):** sobrescritura irrecuperable con 1 pase (Ceros/SSD), 3 pases (DoD 5220.22-M) o 7 pases (DoD ECE) + renombrado MFT.
+  - **Borrado Seguro de Espacio Libre (*Drive Wiper*):** sobrescritura nativa en 3 pases (`cipher /w`) del espacio libre no asignado sin tocar archivos existentes.
+- **Limpieza Automática Semanal Unificada (`Semanal` / Piloto Automático):**
+  - Elige día, hora, módulos exactos de Privacy Eraser y optimización de RAM; sincronizado en vivo con el interruptor principal de la pestaña Optimizar y registro de última ejecución.
+- **Actualizador Automático Obligatorio Estilo Steam (`SteamStyleUpdaterService`):**
+  - Detecta si la app corre Instalada o Portable, descarga con progreso y velocidad en vivo dentro del Splash renovado, verifica integridad del binario (`MZ`/tamaño), aplica silenciosamente en el mismo directorio (`/DIR` en Setup o reemplazo portable) y relanza automáticamente (sin bloquear arranques offline).
+- **Instalador con Auto-Soporte (`Auto-Latest`):**
+  - Resuelve automáticamente la última versión oficial desde `microsoft/winget-pkgs` para Epic Games y URLs con versión fija (VLC, GIMP, Blender, Node.js, etc.), manteniendo la URL directa como respaldo.
+
+### Estabilidad, UX y Correcciones
+- **Splash minimalista y visibilidad limpia:** rediseño de `SplashWindow` fiel a la paleta *Modern Dark Slate & Zinc* con animaciones suaves; versión visible únicamente en la pestaña de Cambios/Changelog.
+- **Pinneado de Barra de Tareas y Arranque en Administrador de Tareas:** `AppUserModelID` en accesos directos de Inno Setup, reparación automática de accesos directos fijados en `User Pinned\TaskBar` para nunca abrir versiones antiguas, e integración de autoarranque en `HKCU\Run` + `StartupApproved` (visible en el Administrador de tareas, bloqueado automáticamente en USBs extraíbles).
+- **Calibración real de Watts en Monitor y HUD:** corregida detección de iGPUs (`AMD Radeon (TM) Graphics`, Intel Graphics/Arc), filtro de adaptadores virtuales (`Parsec`), lectura de batería en el HUD y respaldo calibrado en AC para laptops sin sensores RAPL.
+- **Terminal limpia, Buscadores, Herramientas Externas y Ventanas Secundarias:** logs agrupados en chunks bilingües (sin nombres crudos de `.reg`, servicios ni GUIDs), corrección de doble padding y solapamiento `Ctrl+K`/`✕` en los buscadores, descarga automática de `MSI Mode Utility`, `DNS Jumper` y `Optimizer`, y cierre independiente de ventanas secundarias restaurando el foco a `MainWindow`.
+
 ## v3.4.0 (Gestor de Discos y Particiones, Reductor Profundo Windows, PostInstall CLIENTE Personalizable, Debloater 43 Apps y Estabilidad)
 
 ### Novedades Principales

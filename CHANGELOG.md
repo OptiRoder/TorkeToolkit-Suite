@@ -1,5 +1,25 @@
 # TorkeToolkit — Update History (Changelog)
 
+## v3.5.0 (Privacy Eraser Pro, Steam-Style Auto-Updater, Customizable Weekly Autopilot & Auto-Latest Installer)
+
+### Major New Features
+- **Windows & Privacy Cleaner (`PrivacyEraserWindow` / `PrivacyEraserService` — Privacy Eraser Pro):**
+  - **28 granular modules** across 4 areas: **Windows** (Recycle Bin, Temp, Recent Docs/Jump Lists, Run/Search/Explorer MRU, Clipboard, DNS, Thumbnails/Icons, Timeline/Crash Dumps, DirectX/NVIDIA/AMD/Intel Shaders, Windows Update Cache, RDP & Event Logs), **Browsers** (automatic multi-profile detection for Chrome, Edge, Brave, Opera/GX, Vivaldi, Chromium, Firefox, LibreWolf, Waterfox, Floorp & Zen), **Applications** (Discord, Teams, Slack, Telegram, Steam, Epic, Spotify, VLC, Office MRU, WinRAR, 7-Zip, Adobe, VS Code/npm/pip), and **Safe Registry Cleaner** (`MuiCache`, `App Paths`, orphaned `Uninstall` & `SharedDLLs`).
+  - **Secure File & Folder Shredder:** permanent unrecoverable overwrite with 1-pass (Zeros/SSD), 3-pass (DoD 5220.22-M), or 7-pass (DoD ECE) + random MFT rename.
+  - **Free Disk Space Wiper (*Drive Wiper*):** native 3-pass (`cipher /w`) free-space overwrite without touching existing files.
+- **Unified Weekly Automatic Cleanup (Autopilot):**
+  - Choose day, time, exact Privacy Eraser modules, and optional RAM boost; live-synced with the main Optimize tab toggle and last-run tracking.
+- **Steam-Style Mandatory Auto-Updater (`SteamStyleUpdaterService`):**
+  - Detects Installed vs. Portable mode, downloads with live progress and speed inside the redesigned Splash screen, validates binary integrity (`MZ`/size), applies silently in-place (`/DIR` for Setup or portable hot-swap), and relaunches automatically (fail-open when offline).
+- **Auto-Latest Software Installer:**
+  - Automatically resolves the newest official release from `microsoft/winget-pkgs` for Epic Games and version-pinned URLs (VLC, GIMP, Blender, Node.js, etc.), keeping direct URLs as fallback.
+
+### Reliability, UX & Bug Fixes
+- **Minimalist Splash & Clean UI:** redesigned `SplashWindow` aligned with the *Modern Dark Slate & Zinc* palette with smooth animations; version display kept exclusively in the Updates/Changelog tab.
+- **Taskbar Pinning & Task Manager Startup:** added `AppUserModelID` to Inno Setup shortcuts, automatic repair of pinned `User Pinned\TaskBar` shortcuts so old versions are never launched, and native `HKCU\Run` + `StartupApproved` Task Manager Startup integration (automatically blocked on removable USB drives).
+- **Accurate Laptop/HUD Wattage Telemetry:** normalized iGPU detection (`AMD Radeon (TM) Graphics`, Intel Graphics/Arc), filtered virtual display adapters (`Parsec`), added battery discharge readout to HUD, and added calibrated AC power estimation for laptops without RAPL sensors.
+- **Clean Console Logs, Search Bars, External Tools & Child Windows:** chunked bilingual terminal logs (no raw `.reg` filenames, service IDs, or GUIDs), fixed double TextBox padding and `Ctrl+K`/`✕` search bar overlap, fixed auto-download for `MSI Mode Utility`, `DNS Jumper`, and `Optimizer`, and fixed child window close lifecycle to restore focus cleanly to `MainWindow`.
+
 ## v3.4.0 (Disk & Partition Manager, Deep Windows Space Reducer, Customizable Client Post-Install, 43-App Debloater & Stability Overhaul)
 
 ### Major New Features
