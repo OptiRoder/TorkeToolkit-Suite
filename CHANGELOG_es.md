@@ -1,5 +1,10 @@
 # TorkeToolkit — Historial de Actualizaciones (Changelog)
 
+## v3.5.1 (Ventana de Novedades "What's New", Blindaje Payhip y Dominio Oficial)
+- **Ventana Automática de Novedades (`WhatsNewWindow`):** aparece una sola vez tras cada actualización mostrando la versión actual, las mejoras destacadas en el idioma autodetectado (ES/EN) y acceso directo al historial completo.
+- **Blindaje estricto de licencias Payhip API v2 (`PayhipLicenseClient`):** exige confirmación `HTTP 200` y verificación del contador `uses <= maxUses` en `PUT /api/v2/license/usage`, previene condiciones de carrera en activaciones simultáneas y permite re-verificación en la misma PC sin falsos bloqueos.
+- **Dominio oficial unificado:** enlace de compra en la ventana de activación actualizado a `https://torketoolkit.com/#pricing`.
+
 ## v3.5.0 (Privacy Eraser Pro, Actualización Automática Estilo Steam, Piloto Semanal Personalizable y Auto-Latest)
 
 ### Novedades Principales

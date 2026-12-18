@@ -1,5 +1,10 @@
 # TorkeToolkit — Update History (Changelog)
 
+## v3.5.1 (What's New Modal, Payhip Usage Hardening & Official Store Link)
+- **Automatic "What's New" Update Modal (`WhatsNewWindow`):** displays a modern Dark Slate changelog card once after every update with version badge, auto-detected language (EN/ES), and 1-click access to the full changelog.
+- **Strict Payhip API v2 License Enforcement (`PayhipLicenseClient`):** requires confirmed `HTTP 200` and post-increment `uses <= maxUses` validation on `PUT /api/v2/license/usage`, prevents concurrent race conditions, and allows seamless same-PC re-verification.
+- **Official Store Domain Update:** updated in-app purchase links directly to `https://torketoolkit.com/#pricing`.
+
 ## v3.5.0 (Privacy Eraser Pro, Steam-Style Auto-Updater, Customizable Weekly Autopilot & Auto-Latest Installer)
 
 ### Major New Features
